@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1745785312 source:c:\users\hp\desktop\exam_reseau\udp\echoudp_simple\main.c
+	<stdio.h>
+	<winsock2.h>
+

@@ -1,0 +1,15 @@
+# Fichiers compilés
+*.o
+*.exe
+*.out
+a.out
+
+# Fichiers de debug
+*.log
+
+# Dossiers IDE
+.vscode/
+.idea/
+
+# Fichiers système
+.DS_Store

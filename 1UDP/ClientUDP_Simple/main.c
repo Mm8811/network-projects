@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <winsock2.h>
+
+#define RCVBUFSIZE 32
+
+int main() {
+    WSADATA wsaData;
+    SOCKET sock;
+    struct sockaddr_in servAddr;
+    int servAddrLen;
+    char message[RCVBUFSIZE];
+    char buffer[RCVBUFSIZE];
+    int msgLen, recvMsgSize;
+    int iResult;
+    unsigned short servPort = 7; 
+    const char *servIP = "127.0.0.1"; 
+
+    
+    iResult = WSAStartup(MAKEWORD(2,2), &wsaData);
+    if (iResult != 0) {
+        printf("WSAStartup failed: %d\n", iResult);
+        return 1;
+    }
+    printf("Winsock démarré avec succès !\n");
+
+    
+    sock = socket(PF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    if (sock == INVALID_SOCKET) {
+        printf("Erreur création socket : %d\n", WSAGetLastError());
+        WSACleanup();
+        return 1;
+    }
+    printf("Socket client UDP créé avec succès.\n");
+
+    
+    memset(&servAddr, 0, sizeof(servAddr));
+    servAddr.sin_family = AF_INET;
+    servAddr.sin_addr.s_addr = inet_addr(servIP);
+    servAddr.sin_port = htons(servPort);
+
+    
+    printf("Entrez un message à envoyer : ");
+    fgets(message, RCVBUFSIZE, stdin);
+
+    
+    msgLen = strlen(message);
+    if (sendto(sock, message, msgLen, 0, (struct sockaddr*)&servAddr, sizeof(servAddr)) != msgLen) {
+        printf("Erreur sendto.\n");
+    }
+
+    
+    servAddrLen = sizeof(servAddr);
+    recvMsgSize = recvfrom(sock, buffer, RCVBUFSIZE, 0, (struct sockaddr*)&servAddr, &servAddrLen);
+    if (recvMsgSize < 0) {
+        printf("Erreur recvfrom.\n");
+    } else {
+        buffer[recvMsgSize] = '\0'; 
+        printf("Réponse du serveur : %s\n", buffer);
+    }
+
+    
+    closesocket(sock);
+    WSACleanup();
+    return 0;
+}

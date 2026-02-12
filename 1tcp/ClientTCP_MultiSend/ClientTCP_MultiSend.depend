@@ -1,0 +1,6 @@
+# depslib dependency file v1.0
+1745776710 source:c:\users\hp\desktop\exam_reseau\clienttcp_multisend\main.c
+	<stdio.h>
+	<string.h>
+	<winsock2.h>
+

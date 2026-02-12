@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1745776222 source:c:\users\hp\desktop\exam_reseau\echotcp_multiclient\main.c
+	<stdio.h>
+	<winsock2.h>
+
+1745798733 source:c:\users\hp\desktop\exam_reseau\tcp\echotcp_multiclient\main.c
+	<stdio.h>
+	<winsock2.h>
+	<string.h>
+	<time.h>
+

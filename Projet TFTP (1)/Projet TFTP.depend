@@ -1,0 +1,31 @@
+# depslib dependency file v1.0
+1710748129 source:z:\esix\tp comm\projet tftp\projet tftp\main.c
+	"tftp_server.h"
+	<stdio.h>
+	<winsock2.h>
+
+1710775862 source:z:\esix\tp comm\projet tftp\projet tftp\tftp_server.c
+	"tftp_server.h"
+	<stdio.h>
+	<winsock2.h>
+	<stdlib.h>
+	<string.h>
+
+1710164399 z:\esix\tp comm\projet tftp\projet tftp\tftp_server.h
+	"winsock2.h"
+
+1710751730 source:z:\projet tftp\main.c
+	"tftp_server.h"
+	<stdio.h>
+	<winsock2.h>
+
+1744720076 z:\projet tftp\tftp_server.h
+	"winsock2.h"
+
+1744727114 source:z:\projet tftp\tftp_server.c
+	"tftp_server.h"
+	<stdio.h>
+	<winsock2.h>
+	<stdlib.h>
+	<string.h>
+

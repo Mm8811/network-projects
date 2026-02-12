@@ -1,0 +1,6 @@
+# depslib dependency file v1.0
+1745792377 source:c:\users\hp\desktop\exam_reseau\udp\clientudp_multisend\main.c
+	<stdio.h>
+	<string.h>
+	<winsock2.h>
+

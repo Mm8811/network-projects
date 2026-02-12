@@ -1,0 +1,9 @@
+# depslib dependency file v1.0
+1745771039 source:c:\users\hp\desktop\clienttcp\main.c
+	<stdio.h>
+	<winsock2.h>
+
+1745771039 source:c:\users\hp\desktop\exam_reseau\clienttcp\main.c
+	<stdio.h>
+	<winsock2.h>
+
